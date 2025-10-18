@@ -1,0 +1,20 @@
+{% extends 'users/userbase.html' %}
+{% block contents %}
+
+<section id="main-content">
+    <div class="content" id="dashboard">
+        <h2>Testing Results</h2>
+
+        <h3>Train Accuracy: {{ train_acc }}</h3>
+        <h2>Test Accuracy: {{ test_acc }}</h2>
+
+        <h4>Classification Report:</h4>
+        <pre>
+            {{ report }}
+        </pre>
+
+        
+    </div>
+</section>
+
+{% endblock %} 

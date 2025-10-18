@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block contents %}
+<div class="content d-flex flex-column justify-content-center align-items-center" style="min-height: 80vh; text-align: center; padding: 20px;">
+    <h1 style="color: #FFD700; text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);">Hotel_Booking_Managment using machine Learning Approach</h1>
+        
+    <div class="project-description" style="max-width: 600px; margin-top: 20px; color: #ffffff; background-color: rgba(0, 0, 0, 0.5); padding: 20px; border-radius: 10px;">
+        <h3 style="color: #FFD700;">Project Overview</h3>
+        <p>The project addresses the issue of last-minute hotel booking cancellations, which can significantly impact hotel revenue and operations. By predicting potential cancellations, hotels can better manage occupancy, pricing, and customer satisfaction. The study leverages machine learning models, including Logistic Regression, SVM, Decision Tree, and Random Forest, to predict booking cancellations. A web application is developed, integrating predictive models and visual analytics to help hotel staff analyze booking trends and identify high-risk bookings.</p>
+
+        <h3 style="color: #FFD700;">Key Objectives</h3>
+        <ul style="list-style-type: none; padding: 0; color: #f8f9fa;">
+            <li>Predict hotel booking cancellations using machine learning to aid revenue management.</li>
+            <li>Identify and analyze key factors influencing cancellations, such as lead time and customer segment.</li>
+            <li>Provide a comparative analysis of model performances (accuracy, recall, precision) to determine the best fit.</li>
+            <li>Visualize booking data with tools to explore trends in cancellation patterns and help in decision-making.</li>
+        </ul>
+
+        <h3 style="color: #FFD700;">How It Works</h3>
+        <p>The project functions by analyzing historical hotel booking data to predict potential cancellations using machine learning models. After data preprocessing (e.g., encoding categorical data and handling missing values), the dataset is divided into training and test sets to build and validate predictive models, with Random Forest showing the best performance. Visual analytics, such as trend plots for cancellations by month and booking segments, provide deeper insights into cancellation behaviors. These predictive capabilities and insights are then integrated into a web application, allowing hotel staff to enter new booking details and view real-time predictions on cancellation likelihood, along with informative data visualizations to support decision-making.</p>
+    </div>
+</div>
+{% endblock %}

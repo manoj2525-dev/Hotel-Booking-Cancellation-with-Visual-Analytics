@@ -1,0 +1,107 @@
+{% extends 'users/userbase.html' %}
+
+{% block contents %}
+<style>
+    body {
+        background-color: #f0f0f0; /* Light background for contrast */
+        font-family: Arial, sans-serif; /* Set a clean font */
+    }
+
+    .form-container {
+        max-width: 400px; /* Limit the width of the form */
+        margin: 50px auto; /* Center the form on the page */
+        padding: 20px; /* Add padding inside the form */
+        background-color: white; /* White background for the form */
+        border-radius: 8px; /* Rounded corners */
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Subtle shadow */
+    }
+
+    h2 {
+        text-align: center; /* Center the heading */
+        color: #333; /* Darker color for the heading */
+    }
+
+    label {
+        display: block; /* Ensure labels take full width */
+        margin: 10px 0 5px; /* Spacing around labels */
+        color: #555; /* Medium gray for labels */
+    }
+
+    input[type="text"] {
+        width: 100%; /* Make inputs take full width */
+        padding: 10px; /* Padding inside inputs */
+        margin-bottom: 15px; /* Space below inputs */
+        border: 1px solid #ccc; /* Light gray border */
+        border-radius: 4px; /* Rounded corners */
+        box-sizing: border-box; /* Include padding and border in element's total width */
+    }
+
+    button {
+        background-color: #007BFF; /* Blue background for button */
+        color: white; /* White text for button */
+        border: none; /* Remove border */
+        border-radius: 4px; /* Rounded corners for button */
+        padding: 10px; /* Padding inside button */
+        cursor: pointer; /* Change cursor on hover */
+        width: 100%; /* Full width button */
+        font-size: 16px; /* Larger font for better readability */
+        transition: background-color 0.3s; /* Smooth transition for hover effect */
+    }
+
+    button:hover {
+        background-color: #0056b3; /* Darker blue on hover */
+    }
+
+    /* Error message styling */
+    .error-message {
+        color: red; /* Red color for error messages */
+        margin-top: 10px; /* Space above error messages */
+    }
+</style>
+
+<div class="form-container">
+    <h2>Hotel_Booking_status</h2>
+    {% if prediction %}
+    <h3>Prediction: {{ prediction }}</h3>
+{% endif %}
+{% if error_message %}
+    <h3 style="color:red;">{{ error_message }}</h3>
+{% endif %}
+    
+    <form method="POST">
+        {% csrf_token %}
+        <label for="is_canceled">Is Canceled:</label>
+        <input type="number" name="is_canceled" required><br>
+    
+        <label for="lead_time">Lead Time:</label>
+        <input type="number" name="lead_time" required><br>
+    
+        <label for="country">Country:</label>
+        <input type="text" name="country" required><br>
+    
+        <label for="distribution_channel">Distribution Channel:</label>
+        <input type="text" name="distribution_channel" required><br>
+    
+        <label for="assigned_room_type">Assigned Room Type:</label>
+        <input type="text" name="assigned_room_type" required><br>
+    
+        <label for="booking_changes">Booking Changes:</label>
+        <input type="number" name="booking_changes" required><br>
+    
+        <label for="deposit_type">Deposit Type:</label>
+        <input type="text" name="deposit_type" required><br>
+    
+        <label for="required_car_parking_spaces">Required Car Parking Spaces:</label>
+        <input type="number" name="required_car_parking_spaces" required><br>
+    
+        <label for="total_of_special_requests">Total of Special Requests:</label>
+        <input type="number" name="total_of_special_requests" required><br>
+    
+        <input type="submit" value="Predict">
+    </form>
+    
+   
+    
+</div>
+
+{% endblock %}
